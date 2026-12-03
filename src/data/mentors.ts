@@ -25,7 +25,7 @@ export const mentors: Record<string, MentorProfileData> = {
         name: 'Eric Bergquist',
         title: 'Head Coach',
         role: 'coach',
-        yearsInFirst: [2018],
+        yearsInFirst: [2014],
         photoAlt: 'Eric Bergquist photo',
         imageSrc: BergquistEric,
         bio: [
@@ -38,7 +38,7 @@ export const mentors: Record<string, MentorProfileData> = {
         name: 'Harry Johnson',
         title: 'Electrical Mentor and Team IT Infrastructure',
         role: 'mentor',
-        yearsInFirst: [2021],
+        yearsInFirst: [2004],
         photoAlt: 'Harry Johnson photo',
         imageSrc: JohnsonHarry,
         bio: [
@@ -94,7 +94,7 @@ export const mentors: Record<string, MentorProfileData> = {
         name: 'Paige Bollinger-Brown',
         title: 'Build and Scouting Mentor',
         role: 'mentor',
-        yearsInFirst: [2013],
+        yearsInFirst: [2010],
         photoAlt: 'Paige Bollinger-Brown photo',
         imageSrc: BollingerBrownPaige,
         bio: [
@@ -107,7 +107,7 @@ export const mentors: Record<string, MentorProfileData> = {
         name: 'Nate Spurgat',
         title: 'Build Mentor',
         role: 'mentor',
-        yearsInFirst: [2020],
+        yearsInFirst: [2010],
         photoAlt: 'Nate Spurgat photo',
         imageSrc: SpurgatNate,
         bio: [
