@@ -1,11 +1,11 @@
 ---
-import { Image } from "astro:assets";
-import type { MentorProfileData } from "../data/mentors";
-import "../styles/mentor-profile.css";
-import MentorTags from "./MentorTags.astro";
-import { getMentorDisplayData } from "../lib/mentorProfile";
+import { Image } from 'astro:assets';
+import type { MentorProfileData } from '../data/mentors';
+import '../styles/mentor-profile.css';
+import MentorTags from './MentorTags.astro';
+import { getMentorDisplayData } from '../lib/mentorProfile';
 
-type Props = Omit<MentorProfileData, "role">;
+type Props = Omit<MentorProfileData, 'role'>;
 
 const { name, title, yearsInFirst, bio, tags, photoAlt, imageSrc } =
     Astro.props;
@@ -16,26 +16,18 @@ const { isArchived, experienceLabel, displayTags } = getMentorDisplayData({
 });
 ---
 
-<article
-    class="mentor-profile card border-success-subtle border-2 shadow-sm rounded-4 overflow-hidden h-100"
->
+<article class="mentor-profile card border-success-subtle border-2 shadow-sm rounded-4 overflow-hidden h-100">
     <div class="row g-0 align-items-stretch">
         <div class="col-md-4">
-            <div
-                class="profile-photo featured-photo position-relative bg-success-subtle text-success-emphasis"
-            >
+            <div class="profile-photo featured-photo position-relative bg-success-subtle text-success-emphasis">
                 <Image
                     src={imageSrc}
                     alt={photoAlt}
                     class="profile-image w-100 h-100"
                     loading="lazy"
                 />
-                <div
-                    class="position-absolute bottom-0 start-0 end-0 bottom-0 d-flex flex-column justify-content-between p-4 p-lg-5"
-                >
-                    <span
-                        class="badge text-bg-light border align-self-end text-uppercase"
-                    >
+                <div class="position-absolute bottom-0 start-0 end-0 bottom-0 d-flex flex-column justify-content-between p-4 p-lg-5">
+                    <span class="badge text-bg-light border align-self-end text-uppercase">
                         Featured Mentor
                     </span>
                 </div>
@@ -54,26 +46,24 @@ const { isArchived, experienceLabel, displayTags } = getMentorDisplayData({
                     <small
                         aria-hidden={!experienceLabel}
                         class:list={[
-                            "d-block fs-6 fw-normal text-body-secondary mt-2 ps-2 border-start border-3",
-                            isArchived ? "border-secondary" : "border-success",
-                            !experienceLabel && "invisible",
+                            'd-block fs-6 fw-normal text-body-secondary mt-2 ps-2 border-start border-3',
+                            isArchived ? 'border-secondary' : 'border-success',
+                            !experienceLabel && 'invisible',
                         ]}
                     >
-                        {experienceLabel || " "}
+                        {experienceLabel || ' '}
                     </small>
                 </h2>
-                {
-                    bio.map((paragraph, index) => (
-                        <p
-                            class:list={[
-                                "lh-lg",
-                                index === bio.length - 1 && "mb-4",
-                            ]}
-                        >
-                            {paragraph}
-                        </p>
-                    ))
-                }
+                {bio.map((paragraph, index) => (
+                    <p
+                        class:list={[
+                            'lh-lg',
+                            index === bio.length - 1 && 'mb-4',
+                        ]}
+                    >
+                        {paragraph}
+                    </p>
+                ))}
                 <MentorTags tags={displayTags} />
             </div>
         </div>

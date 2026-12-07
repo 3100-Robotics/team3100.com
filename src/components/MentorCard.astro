@@ -1,11 +1,11 @@
 ---
-import { Image } from "astro:assets";
-import type { MentorProfileData } from "../data/mentors";
-import "../styles/mentor-profile.css";
-import MentorTags from "./MentorTags.astro";
-import { getMentorDisplayData } from "../lib/mentorProfile";
+import { Image } from 'astro:assets';
+import type { MentorProfileData } from '../data/mentors';
+import '../styles/mentor-profile.css';
+import MentorTags from './MentorTags.astro';
+import { getMentorDisplayData } from '../lib/mentorProfile';
 
-type Props = Omit<MentorProfileData, "role">;
+type Props = Omit<MentorProfileData, 'role'>;
 
 const { name, title, yearsInFirst, bio, tags, photoAlt, imageSrc } =
     Astro.props;
@@ -18,16 +18,16 @@ const { isArchived, experienceLabel, displayTags } = getMentorDisplayData({
 
 <article
     class:list={[
-        "mentor-profile card rounded-4 h-100 shadow-sm border-0 p-4 d-flex flex-column bg-body-tertiary",
-        isArchived && "archived-profile",
+        'mentor-profile card rounded-4 h-100 shadow-sm border-0 p-4 d-flex flex-column bg-body-tertiary',
+        isArchived && 'archived-profile',
     ]}
 >
     <div
         class:list={[
-            "profile-photo rounded-4 mb-3 card-photo position-relative overflow-hidden",
+            'profile-photo rounded-4 mb-3 card-photo position-relative overflow-hidden',
             isArchived
-                ? "archived-photo"
-                : "bg-success-subtle text-success-emphasis",
+                ? 'archived-photo'
+                : 'bg-success-subtle text-success-emphasis',
         ]}
     >
         <Image
@@ -40,8 +40,8 @@ const { isArchived, experienceLabel, displayTags } = getMentorDisplayData({
     <p
         title={title}
         class:list={[
-            "small text-uppercase fw-semibold mb-2 text-nowrap text-truncate",
-            isArchived ? "archived-title" : "text-success",
+            'small text-uppercase fw-semibold mb-2 text-nowrap text-truncate',
+            isArchived ? 'archived-title' : 'text-success',
         ]}
     >
         {title}
@@ -51,26 +51,24 @@ const { isArchived, experienceLabel, displayTags } = getMentorDisplayData({
         <small
             aria-hidden={!experienceLabel}
             class:list={[
-                "d-block fs-6 fw-normal text-body-secondary mt-2 ps-2 border-start border-3",
-                isArchived ? "border-secondary" : "border-success",
-                !experienceLabel && "invisible",
+                'd-block fs-6 fw-normal text-body-secondary mt-2 ps-2 border-start border-3',
+                isArchived ? 'border-secondary' : 'border-success',
+                !experienceLabel && 'invisible',
             ]}
         >
-            {experienceLabel || " "}
+            {experienceLabel || ' '}
         </small>
     </h3>
-    {
-        bio.map((paragraph, index) => (
-            <p
-                class:list={[
-                    "text-body-secondary",
-                    index === bio.length - 1 && "mb-3",
-                ]}
-            >
-                {paragraph}
-            </p>
-        ))
-    }
+    {bio.map((paragraph, index) => (
+        <p
+            class:list={[
+                'text-body-secondary',
+                index === bio.length - 1 && 'mb-3',
+            ]}
+        >
+            {paragraph}
+        </p>
+    ))}
     <div class="mt-auto">
         <MentorTags tags={displayTags} archived={isArchived} />
     </div>

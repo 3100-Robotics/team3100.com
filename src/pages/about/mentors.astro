@@ -1,9 +1,9 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import FeaturedMentorProfile from "../../components/FeaturedMentorProfile.astro";
-import MentorCard from "../../components/MentorCard.astro";
-import { isMentorArchived } from "../../lib/mentorProfile";
-import { mentors } from "../../data/mentors";
+import Layout from '../../layouts/Layout.astro';
+import FeaturedMentorProfile from '../../components/FeaturedMentorProfile.astro';
+import MentorCard from '../../components/MentorCard.astro';
+import { isMentorArchived } from '../../lib/mentorProfile';
+import { mentors } from '../../data/mentors';
 
 const sortedMentors = Object.entries(mentors).sort(([lastNameA], [lastNameB]) =>
     lastNameA.localeCompare(lastNameB),
@@ -15,19 +15,17 @@ const archivedMentors = sortedMentors.filter(([, mentor]) =>
     isMentorArchived(mentor.yearsInFirst),
 );
 const featuredMentor = activeMentors.find(
-    ([, mentor]) => mentor.role === "coach",
+    ([, mentor]) => mentor.role === 'coach',
 )?.[1];
 ---
 
 <Layout title="Mentors — The Lightning Turtles">
-    <section
-        class="bg-body-tertiary border rounded-4 p-4 p-md-5 mb-5 overflow-hidden"
-    >
+    <section class="bg-body-tertiary border rounded-4 p-4 p-md-5 mb-5 overflow-hidden">
         <div class="row align-items-center g-4">
             <div class="col-lg-7">
-                <span class="text-uppercase fw-semibold text-success"
-                    >About the mentors</span
-                >
+                <span class="text-uppercase fw-semibold text-success">
+                    About the mentors
+                </span>
                 <h1 class="display-5 fw-bold mt-3 mb-3">
                     Meet the mentors behind the team
                 </h1>
@@ -42,9 +40,7 @@ const featuredMentor = activeMentors.find(
     </section>
 
     <section class="mb-5">
-        <div
-            class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4"
-        >
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
             <div>
                 <p class="text-uppercase fw-semibold text-success mb-2">
                     Spotlight
@@ -54,20 +50,16 @@ const featuredMentor = activeMentors.find(
         </div>
 
         <div class="row g-4">
-            {
-                featuredMentor && (
-                    <div class="col-12">
-                        <FeaturedMentorProfile {...featuredMentor} />
-                    </div>
-                )
-            }
+            {featuredMentor && (
+                <div class="col-12">
+                    <FeaturedMentorProfile {...featuredMentor} />
+                </div>
+            )}
         </div>
     </section>
 
     <section>
-        <div
-            class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4"
-        >
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
             <div>
                 <p class="text-uppercase fw-semibold text-success mb-2">
                     Full team
@@ -77,35 +69,31 @@ const featuredMentor = activeMentors.find(
         </div>
 
         <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
-            {
-                activeMentors
-                    .filter(([, mentor]) => mentor.role !== "coach")
-                    .map(([, mentor]) => (
-                        <div class="col">
-                            <MentorCard {...mentor} />
-                        </div>
-                    ))
-            }
+            {activeMentors
+                .filter(([, mentor]) => mentor.role !== 'coach')
+                .map(([, mentor]) => (
+                    <div class="col">
+                        <MentorCard {...mentor} />
+                    </div>
+                ))}
         </div>
     </section>
 
-    {
-        archivedMentors.length > 0 && (
-            <section class="mt-5 mb-5">
-                <details class="border rounded-4 p-4 bg-body-tertiary">
-                    <summary class="h2 mb-0">Past mentors</summary>
-                    <p class="text-body-secondary mt-3 mb-4">
-                        Meet the mentors who previously supported the team.
-                    </p>
-                    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
-                        {archivedMentors.map(([, mentor]) => (
-                            <div class="col">
-                                <MentorCard {...mentor} />
-                            </div>
-                        ))}
-                    </div>
-                </details>
-            </section>
-        )
-    }
+    {archivedMentors.length > 0 && (
+        <section class="mt-5 mb-5">
+            <details class="border rounded-4 p-4 bg-body-tertiary">
+                <summary class="h2 mb-0">Past mentors</summary>
+                <p class="text-body-secondary mt-3 mb-4">
+                    Meet the mentors who previously supported the team.
+                </p>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+                    {archivedMentors.map(([, mentor]) => (
+                        <div class="col">
+                            <MentorCard {...mentor} />
+                        </div>
+                    ))}
+                </div>
+            </details>
+        </section>
+    )}
 </Layout>
