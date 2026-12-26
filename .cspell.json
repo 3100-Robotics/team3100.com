@@ -21,6 +21,7 @@
         "lycheeverse",
         "commitlint",
         "astro",
-        "astrojs"
+        "astrojs",
+        "firstinspires"
     ]
 }

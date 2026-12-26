@@ -1,11 +1,106 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import TeamPhoto from '../../assets/team-photo-regional-1.png';
 ---
 
 <Layout title="About — The Lightning Turtles">
-    <h1 class="mb-3">About</h1>
-    <p class="lead">
-        This is a sample about page. You can edit this page by modifying
-        <code>src/pages/about/index.astro</code>.
-    </p>
+    <section class="bg-body-tertiary border rounded-4 p-4 p-md-5 mb-5">
+        <h1 class="display-5 fw-bold mb-0">
+            About FRC Team 3100 — The Lightning Turtles
+        </h1>
+    </section>
+
+    <div class="row g-4 g-lg-5 align-items-center mb-5">
+        <div class="col-12 col-lg-6">
+            <img
+                src={TeamPhoto.src}
+                class="img-fluid rounded-4"
+                alt="The Lightning Turtles gathered together at a regional competition"
+            />
+        </div>
+        <div class="col-12 col-lg-6">
+            <h2 class="h3 mb-3">Who are we?</h2>
+            <p class="mb-0">
+                The Lightning Turtles, established in 2009, are an award winning
+                FIRST Robotics Competition (FRC) team with currently 20+ high
+                school student members. We build competition-level robots with
+                real-world engineering while developing skills in CAD,
+                programming, materials fabrication, project management,
+                communication, strategic thinking and leadership. We are open to
+                ALL high school students — no specialized skill or experience
+                required — just the passion and dedication to build great things
+                and compete. We are mentored by experienced engineers and
+                industry professionals who help guide us through the processes
+                of designing and building the robot. They help foster the skills
+                we need to become a high performance team, and to better prepare
+                us for college and our future careers.
+            </p>
+        </div>
+    </div>
+
+    <section class="mb-5">
+        <h2 class="h3 mb-3">What is FIRST and FRC?</h2>
+        <p>
+            FIRST (For Inspiration and Recognition of Science and Technology) is
+            a worldwide robotics organization that includes thousands of teams
+            from over 100 countries. FIRST inspires young people to be science
+            and technology leaders and innovators, by engaging them in exciting
+            mentor-based programs that build science, engineering, and
+            technology skills, that inspire innovation, and foster well-rounded
+            life capabilities including self-confidence, communication, and
+            leadership. FIRST offers over $80 million in scholarships to
+            colleges, universities, and technical programs — accessible only to
+            registered FIRST team members!
+        </p>
+        <p class="mb-0">
+            The FIRST Robotics Competition (FRC) combines the excitement of
+            varsity sports with the rigors of science and technology. The
+            hardest fun you'll ever have! Under strict rules, over a seven week
+            period, students will design, manufacture, assemble, program and
+            test a robot to perform a precise set of tasks as part of a
+            team-based competition. Teams will compete in regional tournaments
+            with the opportunity to advance to the World Championship. Learn
+            more about FIRST and FRC at
+            <a href="https://www.firstinspires.org/">firstinspires.org</a>.
+        </p>
+    </section>
+
+    <section class="row g-4">
+        <div class="col-12 col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5 card-title mb-0">
+                        <a class="text-decoration-none" href="/about/mentors">
+                            Mentors
+                        </a>
+                    </h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5 card-title mb-0">
+                        <a class="text-decoration-none" href="/about/info">
+                            Information
+                        </a>
+                    </h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5 card-title mb-0">
+                        <a
+                            class="text-decoration-none"
+                            href="/about/team-resources"
+                        >
+                            Team Resources
+                        </a>
+                    </h2>
+                </div>
+            </div>
+        </div>
+    </section>
 </Layout>
